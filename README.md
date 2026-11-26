@@ -39,3 +39,5 @@ This repository focuses on algorithms implementation for technical interview tra
 * [Heap Sort](heap_sort/), an algorithm to sort an array using [Heap Sort](https://en.wikipedia.org/wiki/Heapsort), in C.
 
 * [Heap Extract](heap_extract/), a function to extract the root node in a Max [Binary Heap](https://en.wikipedia.org/wiki/Binary_heap), in C.
+
+* [Infinite Multiplication](infinite_multiplication/), an algorithm to multiply two positive integers of any length, in C.
