@@ -64,7 +64,7 @@ int main(int argc, char *argv[])
 		i--;
 	}
 
-	for (k = 0 ; k < len1 + len2 - 2 ; k++)
+	for (k = 0 ; k < len1 + len2 - 1 ; k++)
 	{
 		if (result[k] > 9)
 		{
