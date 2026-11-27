@@ -3,6 +3,7 @@
 #include <string.h>
 
 int is_integer(char *str);
+int is_zero(char *str);
 
 /**
  * main - multiplies two integers of any length
@@ -15,7 +16,7 @@ int main(int argc, char *argv[])
 {
 	long int i = 0, j = 0, k = 0;
 	long int len1, len2;
-	int keep, temp, *result;
+	int temp, *result;
 
 	if (argc != 3)
 	{
@@ -28,6 +29,12 @@ int main(int argc, char *argv[])
 	{
 		printf("Error\n");
 		return (98);
+	}
+
+	if (is_zero(argv[1]) || is_zero(argv[2]))
+	{
+		printf("0\n");
+		return (0);
 	}
 
 	len1 = strlen(argv[1]);
@@ -47,22 +54,24 @@ int main(int argc, char *argv[])
 	while (i >= 0)
 	{
 		j = len2 - 1;
-		keep = 0;
 
 		while (j >= 0)
 		{
-			temp = (argv[1][i] - '0') * (argv[2][j] - '0') + keep;
-			result[len1 + len2 - i - j - 2] += temp % 10;
-
-			if (temp > 9)
-				keep = temp / 10;
-			else
-				keep = 0;
-
+			result[len1 + len2 - i - j - 2] += (argv[1][i] - '0') * (argv[2][j] - '0');
 			j--;
 		}
 
 		i--;
+	}
+
+	for (k = 0 ; k < len1 + len2 - 2 ; k++)
+	{
+		if (result[k] > 9)
+		{
+			temp = result[k] / 10;
+			result[k] = result[k] % 10;
+			result[k + 1] += temp;
+		}
 	}
 
 	k = len1 + len2 - 1;
@@ -87,7 +96,7 @@ int main(int argc, char *argv[])
  * is_integer - verifies that a string is only made of integers
  * @str: the string to check
  *
- * Return: 1 if the string is mad of integers only ; 0 otherwise
+ * Return: 1 if the string is made of integers only ; 0 otherwise
  */
 int is_integer(char *str)
 {
@@ -96,6 +105,27 @@ int is_integer(char *str)
 	while (str[i])
 	{
 		if ((int)str[i] < 48 || (int)str[i] > 57)
+			return (0);
+
+		i++;
+	}
+
+	return (1);
+}
+
+/**
+ * is_zero - verifies if a string corrsponds to zero
+ * @str: the string to check
+ *
+ * Return: 1 if the string corresponds to zero ; 0 otherwise
+ */
+int is_zero(char *str)
+{
+	int i = 0;
+
+	while (str[i])
+	{
+		if ((int)str[i] != 48)
 			return (0);
 
 		i++;
