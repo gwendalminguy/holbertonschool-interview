@@ -41,3 +41,5 @@ This repository focuses on algorithms implementation for technical interview tra
 * [Heap Extract](heap_extract/), a function to extract the root node in a Max [Binary Heap](https://en.wikipedia.org/wiki/Binary_heap), in C.
 
 * [Infinite Multiplication](infinite_multiplication/), an algorithm to multiply two positive integers of any length, in C.
+
+* [Rotate 2D Matrix](rotate_2d_matrix//), an algorithm to rotate a two-dimensional matrix, in Python.
